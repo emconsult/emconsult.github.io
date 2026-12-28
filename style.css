@@ -1,0 +1,120 @@
+:root {
+  --fundo: #0b1120;
+  --painel: #0f172a;
+  --texto: #eef2f7;
+  --texto-suave: #94a3b8;
+  --azul: #2563eb;
+  --azul-claro: #3b82f6;
+  --linha: rgba(59, 130, 246, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(720px 420px at 50% -10%, rgba(37, 99, 235, 0.18), transparent 65%),
+    var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tela {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 1.25rem 1.5rem;
+}
+
+.conteudo { max-width: 36rem; width: 100%; }
+
+.logo svg {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+}
+
+h1 {
+  margin-top: 1.5rem;
+  font-size: clamp(2.6rem, 11vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+h1 span { color: var(--azul-claro); font-weight: 600; }
+
+.assinatura {
+  margin-top: 0.8rem;
+  color: var(--texto-suave);
+  font-size: clamp(0.85rem, 3.4vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cartao {
+  margin: 2.25rem auto 0;
+  max-width: 30rem;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--linha);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--azul-claro);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--azul-claro);
+  animation: pulsar 1.8s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45); }
+  50% { opacity: 0.65; box-shadow: 0 0 0 7px rgba(59, 130, 246, 0); }
+}
+
+.mensagem {
+  margin-top: 1rem;
+  color: var(--texto-suave);
+  font-size: 1.03rem;
+  line-height: 1.65;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 3rem;
+  color: #5b6b82;
+  font-size: 0.82rem;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+[data-reveal].visivel { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ponto { animation: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
